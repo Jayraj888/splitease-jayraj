@@ -32,16 +32,22 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
     setAmount("");
   };
 
+  const totalSpent = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+  const equalShare =
+    group.members.length > 0 ? totalSpent / group.members.length : 0;
+
   return (
     <div className="container mt-4">
-      {/* Active Group Summary */}
+      {/* Group Detail */}
       <div className="card mb-4">
         <div className="card-body">
           <div className="d-flex justify-content-between align-items-center">
             <h3 className="mb-1">{group.groupName}</h3>
             <span className="badge bg-primary">{group.category}</span>
           </div>
-          {group.description && <p className="text-muted mb-2">{group.description}</p>}
+          {group.description && (
+            <p className="text-muted mb-2">{group.description}</p>
+          )}
           <div>
             <strong>Members: </strong>
             {group.members.join(", ")}
@@ -49,13 +55,15 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
         </div>
       </div>
 
-      {/* Add Expense Form */}
+      {/* Expense Form  */}
       <form onSubmit={handleSubmit} className="card p-3 mb-4">
         <h4>Add Expense</h4>
         {error && <div className="alert alert-danger">{error}</div>}
 
         <div className="mb-3">
-          <label htmlFor="expDesc" className="form-label">Description</label>
+          <label htmlFor="expDesc" className="form-label">
+            Description
+          </label>
           <input
             type="text"
             className="form-control"
@@ -67,7 +75,9 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
         </div>
 
         <div className="mb-3">
-          <label htmlFor="expAmount" className="form-label">Amount (₹)</label>
+          <label htmlFor="expAmount" className="form-label">
+            Amount (₹)
+          </label>
           <input
             type="number"
             className="form-control"
@@ -79,7 +89,9 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
         </div>
 
         <div className="mb-3">
-          <label htmlFor="expPaidBy" className="form-label">Paid By</label>
+          <label htmlFor="expPaidBy" className="form-label">
+            Paid By
+          </label>
           <select
             id="expPaidBy"
             className="form-select"
@@ -99,7 +111,7 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
         </button>
       </form>
 
-      {/* Expense List printed right under the form */}
+      {/* Expense List */}
       <h4>Expenses ({expenses.length})</h4>
       {expenses.length === 0 ? (
         <p className="text-muted">No expenses added yet.</p>
@@ -119,6 +131,22 @@ function ExpenseTracker({ group, expenses, onAddExpense }) {
           ))}
         </ul>
       )}
+
+      {/* Expense shared */}
+      <div className="card bg-light mb-4">
+        <div className="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <div className="text-muted small">Total Spent</div>
+            <h4 className="mb-0">₹{totalSpent.toFixed(2)}</h4>
+          </div>
+          <div className="text-end">
+            <div className="text-muted small">
+              Equal Share ({group.members.length} people)
+            </div>
+            <h4 className="mb-0">₹{equalShare.toFixed(2)}</h4>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
